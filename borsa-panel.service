@@ -1,0 +1,17 @@
+[Unit]
+Description=Pusula
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/borsa
+EnvironmentFile=/etc/borsa-panel.env
+# Yalnızca yerel adrese bağla (Caddy önde duracak): panel.py 8000 (lan YOK)
+ExecStart=/usr/bin/python3 /home/ubuntu/borsa/panel.py 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

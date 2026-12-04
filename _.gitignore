@@ -1,0 +1,14 @@
+*.db
+*.db-journal
+*.json
+*.bak
+*.key
+*.env
+.env
+__pycache__/
+venv/
+.venv/
+artifacts/
+onizleme/
+eski/
+pusula_paket.zip
