@@ -35,6 +35,11 @@ TTRAK ULUUN VESBE YYLGD ZRGYO""".split()  # verisi olmayan kodlar taramada otoma
 
 def sembolleri_yukle(kaynak):
     if kaynak == "bist":
+        # bist_hisseler.txt varsa (her satırda bir kod) tüm listeyi oradan oku, yoksa gömülü listeyi kullan
+        if os.path.exists("bist_hisseler.txt"):
+            with open("bist_hisseler.txt", encoding="utf-8") as f:
+                kodlar = [s.strip().upper() for s in f if s.strip() and not s.strip().startswith("#")]
+            return [k if "." in k else k + ".IS" for k in kodlar]
         return [s + ".IS" for s in BIST]
     if kaynak == "sp500":
         tablo = pd.read_html("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies")[0]
