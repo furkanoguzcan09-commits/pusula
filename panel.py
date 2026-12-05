@@ -712,7 +712,7 @@ input:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
 <div><label for="kad">Kullanıcı adı</label><div class="kutu"><input id="kad" autocomplete="username" required placeholder="kullaniciadi"></div></div>
 <div id="epkutu" style="display:none"><label for="eposta">E-posta (şifre sıfırlama için)</label><div class="kutu"><input id="eposta" type="email" autocomplete="email" placeholder="ornek@gmail.com"></div></div>
 <div><label for="sif">Şifre</label><div class="kutu"><input id="sif" type="password" autocomplete="current-password" required placeholder="En az 6 karakter"><button class="goz" id="goz" type="button">Göster</button></div></div>
-<label class="hat"><input type="checkbox" id="hatirla" checked style="width:auto"> Beni hatırla (30 gün)</label>
+<label class="hat"><input type="checkbox" id="hatirla" style="width:auto"> Beni hatırla (30 gün)</label>
 <button class="ana" id="gon" type="submit">Giriş yap</button>
 </form>
 <div class="bildiri" id="mesaj" role="status"></div>
@@ -911,6 +911,20 @@ input,select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(14
 .ekle{padding:12px 16px!important;font-size:14px!important;box-shadow:0 10px 26px rgba(37,99,235,.35)!important}
 .chip{border-radius:999px!important;font-weight:700}
 .uyari{opacity:.6;font-size:11.5px}
+
+/* ---- Her zaman koyu tema (açık modda beyaz kalmasın) ---- */
+:root{--bg:#0b1020;--kart:#131a2e;--yazi:#e6ebf5;--soluk:#94a3b8;--cizgi:#26314a;--zemin:#0f1628;--vurgu:#3b82f6;--yesil:#22c55e;--kirmizi:#ef4444;--gri:#64748b}
+html,body{background:#0b1020!important;color:var(--yazi)!important;color-scheme:dark}
+body{background:radial-gradient(900px 500px at 0% -5%,rgba(37,99,235,.28),transparent 60%),radial-gradient(800px 480px at 100% 0%,rgba(124,58,237,.25),transparent 55%),#0b1020!important}
+/* ---- Arama ve giriş alanları ---- */
+.sorgu,.form{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.22);border-radius:18px;padding:10px;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.sorgu input,.form input,.ara,#haberAra,#kod,#uk,#hk{background:#0f1628!important;color:#e6ebf5!important;border:1px solid rgba(59,130,246,.45)!important;border-radius:14px!important;padding:14px 16px!important;font-size:15px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.sorgu input::placeholder,input::placeholder{color:#64748b!important}
+.sorgu input:focus,input:focus{outline:none!important;border-color:#3b82f6!important;box-shadow:0 0 0 4px rgba(59,130,246,.25)!important}
+.sorgu button,.ekle{background:linear-gradient(135deg,#3b82f6,#7c3aed)!important;color:#fff!important;border-radius:14px!important;font-weight:700!important;letter-spacing:.02em;box-shadow:0 10px 26px rgba(59,130,246,.35)!important}
+.oneri{background:#131a2e!important;border:1px solid rgba(148,163,184,.25)!important;border-radius:14px!important}
+.oneri div{color:#e6ebf5}
+.oneri span{color:#94a3b8}
 </style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <h1><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--vurgu)" stroke-width="2"/><path d="M12 5 L14.2 12 L12 19 L9.8 12 Z" fill="var(--vurgu)"/></svg>Pusula <span id="kulad" class="alt" style="font-weight:400"></span> <button id="cikis" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Çıkış</button> <button id="tumcik" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Tüm cihazlar</button></h1>
 <div class="alt" id="durum">Yükleniyor...</div>
