@@ -877,6 +877,40 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .oz:nth-child(2){border-top-color:var(--kirmizi)}
 .oz:nth-child(3){border-top-color:#7c3aed}
 .oz b{font-size:24px}
+
+/* ---- Belirgin görünüm (ana panel) ---- */
+body{background:radial-gradient(900px 500px at 0% -5%,rgba(37,99,235,.28),transparent 60%),radial-gradient(800px 480px at 100% 0%,rgba(124,58,237,.25),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg))!important;background-attachment:fixed}
+h1{font-size:24px!important;font-weight:800;letter-spacing:-.02em}
+h1 svg{width:30px;height:30px}
+h2{font-size:15px!important;font-weight:800;letter-spacing:.01em;color:transparent!important;background:linear-gradient(90deg,var(--yazi),var(--vurgu));-webkit-background-clip:text;background-clip:text}
+h2:before{background:linear-gradient(180deg,#22c55e,#7c3aed)!important;width:5px!important;height:18px!important}
+.kart{background:rgba(255,255,255,.06)!important;border:1px solid rgba(148,163,184,.22)!important;border-left:5px solid var(--gri)!important;border-radius:18px!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(2,6,23,.25)!important;padding:16px 18px!important}
+.kart.poz{border-left-color:var(--yesil)!important;box-shadow:0 10px 30px rgba(34,197,94,.12)!important}
+.kart.neg{border-left-color:var(--kirmizi)!important;box-shadow:0 10px 30px rgba(239,68,68,.12)!important}
+.kod{display:inline-block;padding:3px 11px;border-radius:999px;background:linear-gradient(135deg,var(--vurgu),#7c3aed);color:#fff!important;font-size:12px!important;letter-spacing:.04em;font-weight:700}
+.ust{align-items:center;margin-bottom:6px}
+.ust span:last-child{font-size:12px;opacity:.75}
+.baslik a{font-size:15px;font-weight:600}
+.meta{font-size:13px!important;opacity:.85}
+.yorum{font-size:14px!important;font-weight:500;margin-top:8px!important;padding:8px 10px;border-radius:10px;background:rgba(148,163,184,.08)}
+.oz{background:rgba(255,255,255,.06)!important;border:1px solid rgba(148,163,184,.22)!important;border-radius:18px!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:16px!important;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.oz b{font-size:28px!important;font-weight:800;background:linear-gradient(90deg,#22c55e,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oz:nth-child(2) b{background:linear-gradient(90deg,#f87171,#fb923c);-webkit-background-clip:text;background-clip:text}
+.oz:nth-child(3) b{background:linear-gradient(90deg,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text}
+.oz small{font-size:12px!important;letter-spacing:.02em;text-transform:uppercase;opacity:.8}
+.gruplar{border-radius:22px;background:rgba(15,23,42,.72)!important;border-top:1px solid rgba(148,163,184,.25)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.gruplar button{font-size:12px!important}
+.gruplar button svg{width:22px;height:22px}
+.gruplar button.aktif{background:linear-gradient(135deg,rgba(37,99,235,.35),rgba(124,58,237,.35))!important;color:#fff!important}
+.altnav{border-radius:16px;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.2)!important}
+.altnav button.aktif{background:linear-gradient(135deg,var(--vurgu),#7c3aed)!important;color:#fff!important}
+table{background:rgba(255,255,255,.04)!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:16px!important}
+th{background:rgba(148,163,184,.08)!important;font-size:11px!important;letter-spacing:.06em}
+tr:hover td{background:rgba(37,99,235,.08)}
+input,select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(148,163,184,.3)!important;border-radius:14px!important}
+.ekle{padding:12px 16px!important;font-size:14px!important;box-shadow:0 10px 26px rgba(37,99,235,.35)!important}
+.chip{border-radius:999px!important;font-weight:700}
+.uyari{opacity:.6;font-size:11.5px}
 </style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <h1><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--vurgu)" stroke-width="2"/><path d="M12 5 L14.2 12 L12 19 L9.8 12 Z" fill="var(--vurgu)"/></svg>Pusula <span id="kulad" class="alt" style="font-weight:400"></span> <button id="cikis" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Çıkış</button> <button id="tumcik" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Tüm cihazlar</button></h1>
 <div class="alt" id="durum">Yükleniyor...</div>
