@@ -350,7 +350,7 @@ class PiyasaSinyali(Temel):
             self.assertEqual(gonderilen, [])
             panel.piyasa_sinyal_tara(ikinci)
         self.assertEqual(len(gonderilen), 2)
-        self.assertIn("ASELS: yükselişe döndü", gonderilen[0][2])
+        self.assertIn("▲ ASELS yükselişe döndü", gonderilen[0][2])
         self.assertNotIn("THYAO", gonderilen[0][2])
 
     def test_portfoy_yoksa_da_gonderir(self):
@@ -365,4 +365,4 @@ class PiyasaSinyali(Temel):
         with mock.patch.object(panel, "kisi_bildir", lambda kul, bas, m: gonderilen.append(m)):
             panel.piyasa_sinyal_tara(a)
             panel.piyasa_sinyal_tara(b)
-        self.assertTrue(any("GARAN: düşüşe döndü" in m for m in gonderilen))
+        self.assertTrue(any("▼ GARAN düşüşe döndü" in m for m in gonderilen))
