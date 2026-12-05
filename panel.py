@@ -366,6 +366,19 @@ def risk_al(kod, sirketler):
     return v
 
 
+def bildirim_ikon(baslik):
+    b = baslik.lower()
+    for anahtar, ikon in (("stop", "🛑"), ("hedef", "🎯"), ("veri", "⚠️"), ("sinyal", "📊"),
+                          ("özet", "🗞"), ("haber", "📰"), ("yeni kayıt", "👤"), ("uyarı", "🔔")):
+        if anahtar in b:
+            return ikon
+    return "🔔"
+
+
+def bildirim_metni(baslik, metin):
+    return f"{bildirim_ikon(baslik)} {baslik}\n━━━━━━━━━━━━━━\n{metin}"
+
+
 def kisi_bildir(kul, baslik, metin):
     """Bildirimi yalnızca bu kullanıcı Telegram'ı açtıysa ve chat id girdiyse gönderir."""
     try:
@@ -375,7 +388,7 @@ def kisi_bildir(kul, baslik, metin):
     ayar = kullanicilar.ayar_oku(kul)
     if ayar["bildir_tg"] and ayar["tg_chat"]:
         try:
-            ekler.telegram_gonder(f"{baslik}\n\n{metin}", chat=ayar["tg_chat"])
+            ekler.telegram_gonder(bildirim_metni(baslik, metin), chat=ayar["tg_chat"])
         except Exception as e:
             hata(f"Telegram ({kul}): {e}")
 
@@ -386,26 +399,29 @@ def haber_bildir(baslik, metin):
 
 
 def ozet_metni(kul):
-    satirlar = []
-    for h in izleme_listesi(kul):
-        if h.get("fiyat") is None:
-            continue
-        d = h.get("degisim") or 0
-        s_ = f"{h['kod']}: {h['fiyat']:.2f} ₺ ({d:+.2f}%)"
-        if h.get("net"):
-            s_ += f" | net {h['net']['net_kar']:+.0f} ₺"
-        satirlar.append(s_)
     with KILIT:
-        yk = [f"{r['kod']} ({r['puan']:+.0f})" for r in DURUM["yukselis"][:3]]
-        dk = [f"{r['kod']} ({r['puan']:+.0f})" for r in DURUM["dusus"][:3]]
-        ozet = DURUM["ozet"]
-    metin = "Portföy:\n" + ("\n".join(satirlar) if satirlar else "Portföyde hisse yok.")
-    metin += f"\n\nPiyasa: {ozet or 'veri yok'}"
+        tum = list(DURUM.get("tum", []))
+        yk = [r for r in DURUM["yukselis"][:3]]
+        dk = [r for r in DURUM["dusus"][:3]]
+    yukselen = sum(1 for r in tum if r.get("puan", 0) >= 2)
+    dusen = sum(1 for r in tum if r.get("puan", 0) <= -2)
+    satirlar = ["📊 Piyasa", f"🟢 Yükseliş sinyali: {yukselen} / {len(tum)}",
+                f"🔴 Düşüş sinyali: {dusen} / {len(tum)}", "", "💼 Portföy"]
+    portfoy = [h for h in izleme_listesi(kul) if h.get("fiyat") is not None]
+    if not portfoy:
+        satirlar.append("Henüz hisse eklenmemiş.")
+    for h in portfoy:
+        d = h.get("degisim") or 0
+        ok = "▲" if d >= 0 else "▼"
+        satir = f"{ok} {h['kod']}  {h['fiyat']:.2f} ₺  ({d:+.2f}%)"
+        if h.get("net"):
+            satir += f"  · net {h['net']['net_kar']:+.0f} ₺"
+        satirlar.append(satir)
     if yk:
-        metin += "\nEn güçlü yükseliş: " + ", ".join(yk)
+        satirlar += ["", "🔝 En güçlü yükselişler: " + ", ".join(f"{r['kod']} ({r['puan']:+.0f})" for r in yk)]
     if dk:
-        metin += "\nEn güçlü düşüş: " + ", ".join(dk)
-    return metin
+        satirlar += ["🔻 En güçlü düşüşler: " + ", ".join(f"{r['kod']} ({r['puan']:+.0f})" for r in dk)]
+    return "\n".join(satirlar)
 
 
 def ozet_dongusu():
@@ -468,7 +484,7 @@ def tg_yanit(chat, metin):
     if komut in ("/durum", "/ozet"):
         return ozet_metni(kul)
     if komut == "/portfoy":
-        satirlar = []
+        satirlar = ["💼 Portföyün"]
         for h in izleme_listesi(kul):
             if h.get("fiyat") is None:
                 continue
@@ -478,7 +494,7 @@ def tg_yanit(chat, metin):
             if h.get("hedef"):
                 satir += f" | hedef {h['hedef']:.2f}"
             satirlar.append(satir)
-        return "Portföy:\n" + ("\n".join(satirlar) if satirlar else "Portföyde hisse yok.")
+        return "\n".join(satirlar) if len(satirlar) > 1 else "💼 Portföyde hisse yok."
     if komut == "/uyarilar":
         liste = ekler2.uyari_oku(kul)
         if not liste:
@@ -491,8 +507,8 @@ def tg_yanit(chat, metin):
             if u.get("tetik"):
                 satir += " (tetiklendi)"
             satirlar.append(satir)
-        return "Uyarılar:\n" + "\n".join(satirlar)
-    return "Komutlar:\n/durum - piyasa ve portföy özeti\n/portfoy - hisselerin fiyatı, stop ve hedefi\n/uyarilar - kurulu uyarılar\n/grafik KOD - fiyat grafiği (örn. /grafik ASELS)"
+        return "🔔 Uyarıların\n" + "\n".join("▪ " + x for x in satirlar)
+    return "🧭 Komutlar\n/durum - piyasa ve portföy özeti\n/portfoy - hisselerin fiyatı, stop ve hedefi\n/uyarilar - kurulu uyarılar\n/grafik KOD - fiyat grafiği (örn. /grafik ASELS)"
 
 
 def tg_grafik(chat, metin):
@@ -574,14 +590,15 @@ def piyasa_sinyal_tara(t):
     for kod, yon in yeni.items():
         onceki = LAST_YON.get(kod)
         if onceki is not None and onceki != yon and yon != "belirsiz":
-            degisen.append(f"{kod}: {'yükselişe döndü' if yon == 'yukselis' else 'düşüşe döndü'}")
+            ok = "▲" if yon == "yukselis" else "▼"
+            degisen.append(f"{ok} {kod} {'yükselişe döndü' if yon == 'yukselis' else 'düşüşe döndü'}")
     LAST_YON.update(yeni)
     if not degisen:
         return
     metin = "\n".join(degisen[:15])
     if len(degisen) > 15:
         metin += f"\n... ve {len(degisen) - 15} hisse daha"
-    metin += "\n\nTeknik sinyal değişimidir, yatırım tavsiyesi değildir."
+    metin += "\n\nℹ️ Teknik sinyal değişimidir, yatırım tavsiyesi değildir."
     for kul in kullanicilar.onayli_listesi():
         if kullanicilar.ayar_oku(kul)["bildir_tg"]:
             kisi_bildir(kul, f"Piyasa sinyali: {len(degisen)} değişim", metin)
@@ -853,6 +870,13 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .gruplar button.aktif{background:rgba(37,99,235,.12);color:var(--vurgu);box-shadow:none}
 .gruplar button.aktif svg{transform:translateY(-1px)}
 @media(max-width:480px){.gruplar button{font-size:11px;padding:6px 0}}
+
+.oz{border-top:3px solid var(--vurgu);transition:transform .2s,box-shadow .2s}
+.oz:hover{transform:translateY(-2px)}
+.oz:nth-child(1){border-top-color:var(--yesil)}
+.oz:nth-child(2){border-top-color:var(--kirmizi)}
+.oz:nth-child(3){border-top-color:#7c3aed}
+.oz b{font-size:24px}
 </style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <h1><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--vurgu)" stroke-width="2"/><path d="M12 5 L14.2 12 L12 19 L9.8 12 Z" fill="var(--vurgu)"/></svg>Pusula <span id="kulad" class="alt" style="font-weight:400"></span> <button id="cikis" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Çıkış</button> <button id="tumcik" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Tüm cihazlar</button></h1>
 <div class="alt" id="durum">Yükleniyor...</div>
@@ -1169,12 +1193,12 @@ $('#haberAra').addEventListener('input',haberCiz);
 function ozetKarti(et,deger,alt){const k=el('div','oz');k.append(el('small','',et),el('b','',deger));if(alt)k.append(el('small','',alt));return k}
 async function ozetCiz(d){const w=$('#ozet');if(!w)return;w.replaceChildren();const t=d.tum||[];
  const y=t.filter(s=>s.puan>=2).length,dd=t.filter(s=>s.puan<=-2).length;
- w.append(ozetKarti('Yükseliş sinyali',String(y),t.length?'/ '+t.length+' hisse':'veri yok'),
-  ozetKarti('Düşüş sinyali',String(dd),t.length?'/ '+t.length+' hisse':'veri yok'));
+ w.append(ozetKarti('🟢 Yükseliş sinyali',String(y),t.length?'/ '+t.length+' hisse':'veri yok'),
+  ozetKarti('🔴 Düşüş sinyali',String(dd),t.length?'/ '+t.length+' hisse':'veri yok'));
  try{const l=await (await fetch('/api/izleme')).json();let deger=0,kar=0,n=0;
   l.forEach(h=>{if(h.fiyat!=null&&h.adet&&h.maliyet){n++;deger+=h.fiyat*h.adet;kar+=(h.fiyat-h.maliyet)*h.adet}});
-  if(n)w.append(ozetKarti('Portföy değeri',deger.toFixed(0)+' ₺','kâr/zarar '+(kar>=0?'+':'')+kar.toFixed(0)+' ₺'));
-  else w.append(ozetKarti('Portföy','—','hisse ekleyince görünür'));
+  if(n)w.append(ozetKarti('💼 Portföy değeri',deger.toFixed(0)+' ₺','kâr/zarar '+(kar>=0?'+':'')+kar.toFixed(0)+' ₺'));
+  else w.append(ozetKarti('💼 Portföy','—','hisse ekleyince görünür'));
  }catch(e){}}
 async function bildirimYenile(){const w=$('#bildirim');try{const l=await (await fetch('/api/bildirimler')).json();w.replaceChildren();
  w.append(el('h2','','Bildirim geçmişi'));
