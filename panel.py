@@ -925,9 +925,31 @@ body{background:radial-gradient(900px 500px at 0% -5%,rgba(37,99,235,.28),transp
 .oneri{background:#131a2e!important;border:1px solid rgba(148,163,184,.25)!important;border-radius:14px!important}
 .oneri div{color:#e6ebf5}
 .oneri span{color:#94a3b8}
+
+/* ---- Ana ekran yeniden tasarımı ---- */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 18px;margin:4px 0 16px;background:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 55%,#be185d 120%);box-shadow:0 18px 40px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+.hero:after{content:"";position:absolute;left:-40px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%)}
+.hero h1{position:relative;z-index:1;color:#fff!important;font-size:26px!important;margin:0 0 6px!important}
+.hero h1 svg{filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
+.hero h1 #kulad{color:rgba(255,255,255,.75)!important;font-size:13px!important;font-weight:500}
+.hero #durum{position:relative;z-index:1;color:rgba(255,255,255,.85)!important;font-size:13px!important}
+.hero-alt{position:relative;z-index:1;margin-top:10px;color:rgba(255,255,255,.7);font-size:12.5px}
+.hero .ac{color:#fff!important;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;margin-left:6px}
+.ozet{margin:0 0 18px!important;gap:12px!important}
+.oz{text-align:left}
+.oz b{font-size:30px!important}
+#haber{display:flex;flex-direction:column;gap:12px}
+#haber .kart{margin:0!important;border-radius:20px!important;padding:16px 18px!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035))!important}
+#haber .kart .baslik a{font-size:15.5px!important;line-height:1.45;font-weight:650}
+#haber .kart .yorum{font-size:13.5px!important;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15)}
+#haber .kart .meta{margin-top:8px!important}
+#haberAra{margin-bottom:14px!important}
+#haber:empty{display:none}
 </style><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
-<h1><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--vurgu)" stroke-width="2"/><path d="M12 5 L14.2 12 L12 19 L9.8 12 Z" fill="var(--vurgu)"/></svg>Pusula <span id="kulad" class="alt" style="font-weight:400"></span> <button id="cikis" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Çıkış</button> <button id="tumcik" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Tüm cihazlar</button></h1>
+<div class="hero"><h1><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--vurgu)" stroke-width="2"/><path d="M12 5 L14.2 12 L12 19 L9.8 12 Z" fill="var(--vurgu)"/></svg>Pusula <span id="kulad" class="alt" style="font-weight:400"></span> <button id="cikis" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Çıkış</button> <button id="tumcik" class="ac" style="background:none;border:0;color:var(--vurgu);font-size:13px">Tüm cihazlar</button></h1>
 <div class="alt" id="durum">Yükleniyor...</div>
+<div class="hero-alt">Piyasayı ve portföyünü tek ekrandan takip et</div></div>
 <div id="ozet" class="ozet"></div>
 <nav class="gruplar" id="gruplar">
 <button data-g="piyasa" class="aktif"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Piyasa</span></button>
@@ -1366,6 +1388,9 @@ class Sunucu(BaseHTTPRequestHandler):
             return self.yonlendir(google_giris.giris_url())
         if u.path == "/api/google/geri":
             return self.google_geri(u)
+        if u.path == "/cikis":
+            kullanicilar.cikis(self.token())
+            return self.yonlendir("/giris", self.cerez("", 0))
         if u.path == "/giris":
             if self.kul:
                 return self.yonlendir("/")
